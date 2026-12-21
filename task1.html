@@ -1,0 +1,34 @@
+sudo apt update
+sudo systemctl start docker
+sudo systemctl enable docker
+docker --version
+
+mkdir my-apache-project
+cd my-apache-project
+nano index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Docker Web Page</title>
+</head>
+<body>
+<h1>Hello, Docker!</h1>
+<p>Welcome to Apache Web Server running inside Docker.</p>
+</body>
+</html>
+
+nano Dockerfile
+FROM httpd:2.4
+COPY index.html /usr/local/apache2/htdocs/
+
+Task 4: Build the Docker Image
+
+sudo docker build -t image-example 
+sudo docker images
+sudo docker run -p 8080:80 -d image name
+sudo docker ps
+http://localhost:8080
+sudo docker ps
+sudo docker stop CONTAINER_ID
+sudo docker rm CONTAINER_ID
